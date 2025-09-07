@@ -4,19 +4,19 @@ body {
   background-color: #f7f7f7;
   color: #1a1a1a;
   text-align: center;
-  padding: 20px;
+  padding: 0;
   margin: 0;
 }
 
-/* Título principal */
-h1 {
+.header {
   background-color: #ffcb05;
   color: #2a75bb;
   padding: 20px;
   margin-bottom: 30px;
-  border-bottom: 4px solid #2a75bb;
   font-size: 2rem;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-bottom: 4px solid #2a75bb;
+  font-weight: 700;
 }
 
 /* Secciones */
@@ -27,7 +27,7 @@ section {
   padding: 20px;
   margin: 20px auto;
   max-width: 600px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 }
 
 /* Botones estilo Pokémon */
@@ -57,7 +57,7 @@ select {
   margin: 10px;
 }
 
-/* Mensajes y listas */
+
 #mensajeOferta, #resumenCompra {
   margin-top: 15px;
   font-weight: bold;

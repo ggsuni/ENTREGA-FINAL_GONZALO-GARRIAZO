@@ -1,45 +1,53 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <title>Tienda de Cartas Pokémon</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <h1>Bienvenido a Ludus Magnus - Tienda Pokémon</h1>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tienda de Cartas Pokémon</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      body {
+        font-family: system-ui, Arial, sans-serif;
+      }
 
-  <!-- Bienvenida -->
-  <section id="bienvenida">
-    <p>¿Es tu primera vez aquí?</p>
-    <button id="btnSiPrimeraVez">Sí</button>
-    <button id="btnNoPrimeraVez">No</button>
-    <div id="respuestaBienvenida"></div>
-  </section>
+      .muted {
+        opacity: 0.8;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">Bienvenido a Ludus Magnus - Tienda Pokémon</div>
 
-  <!-- Selector de cartas -->
-  <section id="tienda" style="display:none;">
-    <h2>Catálogo de Cartas</h2>
-    <form id="formCartas">
-      <select id="seleccionCarta" required>
-        <option value="">Selecciona una carta</option>
-        <option value="1">Pikachu - S/30</option>
-        <option value="2">Charizard - S/55</option>
-      </select>
-      <button type="submit">Agregar al carrito</button>
-    </form>
-    <div id="mensajeOferta"></div>
-  </section>
+    <section id="bienvenida">
+      <h2>¿Es tu primera vez aquí?</h2>
+      <button type="button" onclick="comenzar(true)">Sí</button>
+      <button type="button" onclick="comenzar(false)">No</button>
+      <div id="respuestaBienvenida" class="muted"></div>
+    </section>
 
-  <!-- Carrito -->
-  <section id="carritoSection" style="display:none;">
-    <h2>Carrito de Compras</h2>
-    <ul id="carritoLista"></ul>
-    <button id="btnFinalizarCompra">Finalizar compra</button>
-    <p id="resumenCompra"></p>
-  </section>
+    <section id="tienda" style="display: none">
+      <h2>Catálogo de Cartas</h2>
+      <form id="formCartas" onsubmit="return agregarCarta(event)">
+        <select id="seleccionCarta" required>
+          <option value="">Selecciona una carta</option>
+          <option value="1">Pikachu - S/30</option>
+          <option value="2">Charizard - S/55</option>
+        </select>
+        <button type="submit">Agregar al carrito</button>
+      </form>
+      <div id="mensajeOferta" class="muted"></div>
+    </section>
 
-  <button id="btnVaciarCarrito">Vaciar carrito</button>
+    <section id="carritoSection" style="display: none">
+      <h2>Carrito de Compras</h2>
+      <ul id="carritoLista"></ul>
+      <button type="button" onclick="finalizarCompra()">
+        Finalizar compra
+      </button>
+      <button type="button" onclick="vaciarCarrito()">Vaciar carrito</button>
+      <p id="resumenCompra" class="muted"></p>
+    </section>
 
-  <script src="js/script.js"></script>
-</body>
+    <script src="./js/script.js"></script>
+  </body>
 </html>
